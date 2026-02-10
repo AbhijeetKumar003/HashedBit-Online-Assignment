@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Assignment9</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+}
+.container {
+    width: 850px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px 45px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    text-align: left;
+}
+h1 {
+    text-align: center;
+}
+h3 {
+    margin-top: 25px;
+}
+input, textarea {
+    width: 95%;
+    padding: 7px;
+    margin-top: 6px;
+}
+.output {
+    font-weight: bold;
+    margin-top: 8px;
+}
+button {
+    margin-top: 35px;
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JavaScript Assignment</h1>
+
+<h3>Q1. let, var, const scope</h3>
+<div class="output" id="q1"></div>
+
+<h3>Q2. Get second fruit</h3>
+<input id="fruits" value="Apple,Banana,Mango,Orange,Grapes">
+<div class="output" id="q2"></div>
+
+<h3>Q3. Push and Pop array</h3>
+<input id="arrPushPop" value="1,2,3,4">
+<div class="output" id="q3"></div>
+
+<h3>Q4. Square numbers using map()</h3>
+<input id="squareArr" value="1,2,3,4,5">
+<div class="output" id="q4"></div>
+
+<h3>Q5. Filter odd numbers</h3>
+<input id="oddArr" value="1,2,3,4,5,6,7">
+<div class="output" id="q5"></div>
+
+<h3>Q6. Object greeting</h3>
+<input id="name" value="Abhijeet">
+<input id="age" value="22">
+<input id="occupation" value="Student">
+<div class="output" id="q6"></div>
+
+<h3>Q7. Area of rectangle</h3>
+<input id="width" value="10">
+<input id="height" value="5">
+<div class="output" id="q7"></div>
+
+<h3>Q8. Object keys</h3>
+<textarea id="objKeys">{ "name":"Ram", "age":20, "city":"Pune" }</textarea>
+<div class="output" id="q8"></div>
+
+<h3>Q9. Merge two objects</h3>
+<textarea id="obj1">{ "a":1, "b":2 }</textarea>
+<textarea id="obj2">{ "c":3, "d":4 }</textarea>
+<div class="output" id="q9"></div>
+
+<h3>Q10. Sum of numbers using reduce()</h3>
+<input id="sumArr" value="10,20,30,40">
+<div class="output" id="q10"></div>
+
+<button onclick="runAll()">Run All Programs</button>
+
+</div>
+
+<script>
+function runAll() {
+
+    // Q1
+    function scopeTest() {
+        var a = "var scope";
+        let b = "let scope";
+        const c = "const scope";
+        return a + ", " + b + ", " + c;
+    }
+    document.getElementById("q1").innerText =
+        "var = function scope, let & const = block scope";
+
+    // Q2
+    let fruits = document.getElementById("fruits").value.split(",");
+    document.getElementById("q2").innerText = fruits[1];
+
+    // Q3
+    function pushPop(arr) {
+        arr.push(99);
+        arr.pop();
+        return arr;
+    }
+    let arr3 = document.getElementById("arrPushPop").value.split(",").map(Number);
+    document.getElementById("q3").innerText = JSON.stringify(pushPop(arr3));
+
+    // Q4
+    let sqArr = document.getElementById("squareArr").value.split(",").map(Number);
+    document.getElementById("q4").innerText =
+        JSON.stringify(sqArr.map(n => n * n));
+
+    // Q5
+    let oddNums = document.getElementById("oddArr").value.split(",").map(Number);
+    document.getElementById("q5").innerText =
+        JSON.stringify(oddNums.filter(n => n % 2 !== 0));
+
+    // Q6
+    let person = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        occupation: document.getElementById("occupation").value
+    };
+    document.getElementById("q6").innerText =
+        `Hello, my name is ${person.name}, I am ${person.age} years old and I am a ${person.occupation}`;
+
+    // Q7
+    function rectangleArea(obj) {
+        return obj.width * obj.height;
+    }
+    document.getElementById("q7").innerText =
+        rectangleArea({
+            width: Number(document.getElementById("width").value),
+            height: Number(document.getElementById("height").value)
+        });
+
+    // Q8
+    let objKey = JSON.parse(document.getElementById("objKeys").value);
+    document.getElementById("q8").innerText =
+        JSON.stringify(Object.keys(objKey));
+
+    // Q9
+    let o1 = JSON.parse(document.getElementById("obj1").value);
+    let o2 = JSON.parse(document.getElementById("obj2").value);
+    document.getElementById("q9").innerText =
+        JSON.stringify(Object.assign({}, o1, o2));
+
+    // Q10
+    let sumNums = document.getElementById("sumArr").value.split(",").map(Number);
+    document.getElementById("q10").innerText =
+        sumNums.reduce((a, b) => a + b, 0);
+}
+</script>
+
+</body>
+</html>

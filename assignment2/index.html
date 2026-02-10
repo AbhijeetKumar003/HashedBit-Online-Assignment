@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Assignment2</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 650px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 35px 45px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+            text-align: left;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 6px 0;
+            width: 220px;
+            display: inline-block;
+        }
+
+        .output {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 16px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Assignment</h1>
+
+    <!-- Question 1 -->
+    <h3>1. Display even numbers from 1 to 100</h3>
+    <div class="output" id="evenOutput"></div>
+
+    <!-- Question 2 -->
+    <h3>2. Calculator using switch</h3>
+    <input type="number" id="num1" value="10">
+    <input type="number" id="num2" value="5">
+    <br>
+    <select id="operation">
+        <option value="+">Add</option>
+        <option value="-">Subtract</option>
+        <option value="*">Multiply</option>
+        <option value="/">Divide</option>
+    </select>
+    <div class="output" id="calcOutput"></div>
+
+    <!-- Question 3 -->
+    <h3>3. Tax calculation using switch</h3>
+    <input type="number" id="salary" value="800000">
+    <div class="output" id="taxOutput"></div>
+
+    <!-- Question 4 -->
+    <h3>4. Sum of products of corresponding digits</h3>
+    <input type="number" id="n1" value="6">
+    <input type="number" id="n2" value="34">
+    <div class="output" id="productOutput"></div>
+
+    <button onclick="runAll()">Run All Programs</button>
+
+</div>
+
+<script>
+function runAll() {
+
+    // Question 1
+    let evenNumbers = "";
+    for (let i = 2; i <= 100; i += 2) {
+        evenNumbers += i + " ";
+    }
+    document.getElementById("evenOutput").innerText = evenNumbers;
+
+    // Question 2
+    function calculate(a, b, op) {
+        switch (op) {
+            case "+": return a + b;
+            case "-": return a - b;
+            case "*": return a * b;
+            case "/": return b !== 0 ? a / b : "Cannot divide by zero";
+            default: return "Invalid operation";
+        }
+    }
+
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    let op = document.getElementById("operation").value;
+
+    document.getElementById("calcOutput").innerText =
+        "Result: " + calculate(a, b, op);
+
+    // Question 3
+    function findTax(salary) {
+        let tax = 0;
+        switch (true) {
+            case salary > 0 && salary <= 500000:
+                tax = 0;
+                break;
+            case salary <= 1000000:
+                tax = salary * 0.10;
+                break;
+            case salary <= 1500000:
+                tax = salary * 0.20;
+                break;
+            default:
+                tax = salary * 0.30;
+        }
+        return tax;
+    }
+
+    let salary = Number(document.getElementById("salary").value);
+    document.getElementById("taxOutput").innerText =
+        "Tax Amount: ₹" + findTax(salary);
+
+    // Question 4
+    function sumOfProducts(n1, n2) {
+        let sum = 0;
+        while (n1 > 0 || n2 > 0) {
+            sum += (n1 % 10) * (n2 % 10);
+            n1 = Math.floor(n1 / 10);
+            n2 = Math.floor(n2 / 10);
+        }
+        return sum;
+    }
+
+    let x = Number(document.getElementById("n1").value);
+    let y = Number(document.getElementById("n2").value);
+
+    document.getElementById("productOutput").innerText =
+        "Sum of products: " + sumOfProducts(x, y);
+}
+</script>
+
+</body>
+</html>

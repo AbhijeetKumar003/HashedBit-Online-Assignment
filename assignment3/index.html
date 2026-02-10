@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Assignment3</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+}
+.container {
+    width: 800px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px 45px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    text-align: left;
+}
+h1 {
+    text-align: center;
+}
+h3 {
+    margin-top: 25px;
+}
+input, textarea {
+    width: 90%;
+    padding: 7px;
+    margin-top: 5px;
+}
+.output {
+    font-weight: bold;
+    margin-top: 8px;
+}
+button {
+    margin-top: 35px;
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JavaScript Assignment</h1>
+
+<h3>Q1. Remove state names starting with vowels</h3>
+<input id="states" value="Maharashtra,Odisha,Assam,Bihar,Punjab,Uttar Pradesh">
+<div class="output" id="q1"></div>
+
+<h3>Q2. Reverse sentence words</h3>
+<input id="sentence" value="I love my India">
+<div class="output" id="q2"></div>
+
+<h3>Q3. INDIA → INDONESIA (splice)</h3>
+<input id="india" value="INDIA">
+<div class="output" id="q3"></div>
+
+<h3>Q4. Count vowels and consonants</h3>
+<textarea id="longText">Javascript is a very powerful programming language</textarea>
+<div class="output" id="q4"></div>
+
+<h3>Q5. Replace wrong word</h3>
+<input id="wrongSentence" value="I love Japaan">
+<input id="wrongWord" value="Japaan">
+<input id="correctWord" value="India">
+<div class="output" id="q5"></div>
+
+<h3>Q6. Numbers greater than 5</h3>
+<input id="numArray" value="1,2,3,9,10,7,5,4,3">
+<div class="output" id="q6"></div>
+
+<h3>Q7. Students average (Default values)</h3>
+<div class="output" id="q7"></div>
+
+<h3>Q8. Repeated sum of digits</h3>
+<input id="digitSum" value="456">
+<div class="output" id="q8"></div>
+
+<h3>Q9. Count words in paragraph</h3>
+<textarea id="paragraph">India is my country and I love my country</textarea>
+<div class="output" id="q9"></div>
+
+<h3>Q10. Reverse string</h3>
+<input id="revString" value="Hello">
+<div class="output" id="q10"></div>
+
+<h3>Q11. Student average (Object – Default values)</h3>
+<div class="output" id="q11"></div>
+
+<button onclick="runAll()">Run All Programs</button>
+
+</div>
+
+<script>
+function runAll() {
+
+    // Q1
+    let states = document.getElementById("states").value.split(",");
+    let result1 = states.filter(s => !/[AEIOUaeiou]/.test(s.trim()[0]));
+    document.getElementById("q1").innerText = JSON.stringify(result1);
+
+    // Q2
+    let str = document.getElementById("sentence").value;
+    document.getElementById("q2").innerText = str.split(" ").reverse().join(" ");
+
+    // Q3
+    let arr = document.getElementById("india").value.split("");
+    arr.splice(3, 0, "O","N","E","S");
+    document.getElementById("q3").innerText = arr.join("");
+
+    // Q4
+    let text = document.getElementById("longText").value.toLowerCase();
+    let v = 0, c = 0;
+    for (let ch of text) {
+        if (/[aeiou]/.test(ch)) v++;
+        else if (/[a-z]/.test(ch)) c++;
+    }
+    document.getElementById("q4").innerText =
+        "Vowels: " + v + ", Consonants: " + c;
+
+    // Q5
+    function correctfn(str, wrong, correct) {
+        return str.replace(wrong, correct);
+    }
+    document.getElementById("q5").innerText =
+        correctfn(
+            document.getElementById("wrongSentence").value,
+            document.getElementById("wrongWord").value,
+            document.getElementById("correctWord").value
+        );
+
+    // Q6
+    let nums = document.getElementById("numArray").value.split(",").map(Number);
+    document.getElementById("q6").innerText =
+        JSON.stringify(nums.filter(n => n > 5));
+
+    // Q7 (default)
+    const students = [
+        { name: "Ram", scores: [80,70,60] },
+        { name: "Mohan", scores: [80,70,90] },
+        { name: "Sai", scores: [60,70,80] },
+        { name: "Hemang", scores: [90,90,80,80] }
+    ];
+    document.getElementById("q7").innerText =
+        JSON.stringify(students.map(s => ({
+            name: s.name,
+            average: s.scores.reduce((a,b)=>a+b,0)/s.scores.length
+        })));
+
+    // Q8
+    function digitSum(n) {
+        while (n > 9) {
+            n = n.toString().split("").reduce((a,b)=>a+Number(b),0);
+        }
+        return n;
+    }
+    document.getElementById("q8").innerText =
+        digitSum(Number(document.getElementById("digitSum").value));
+
+    // Q9
+    let para = document.getElementById("paragraph").value.trim();
+    document.getElementById("q9").innerText =
+        para.split(/\s+/).length;
+
+    // Q10
+    document.getElementById("q10").innerText =
+        document.getElementById("revString").value.split("").reverse().join("");
+
+    // Q11 (default)
+    let data = {
+        student1:{subject1:44,subject2:56,subject3:87,subject4:97,subject5:37},
+        student2:{subject1:44,subject2:56,subject3:87,subject4:97,subject5:37},
+        student3:{subject1:44,subject2:56,subject3:87,subject4:97,subject5:37}
+    };
+
+    let out = {};
+    for (let s in data) {
+        let avg = Object.values(data[s]).reduce((a,b)=>a+b,0)/5;
+        out[s] = { average: Math.floor(avg) };
+    }
+    document.getElementById("q11").innerText = JSON.stringify(out);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS DOM Assignment 4</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+    transition: 0.3s;
+}
+
+.container {
+    width: 800px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 6px;
+}
+
+button {
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#textBox {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f2f2f2;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JS Assignment 4 – DOM</h1>
+
+<!-- Q1 Dark Theme -->
+<div class="section">
+    <h3>Q1. Dark Theme Toggle</h3>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+
+<!-- Q2 Div Creation -->
+<div class="section">
+    <h3>Q2. Dynamic Div Creation</h3>
+    <button onclick="createDiv()">Create Div</button>
+    <div id="divContainer"></div>
+</div>
+
+<!-- Q3 Hide Show Paragraph -->
+<div class="section">
+    <h3>Q3. Hide / Show Paragraph</h3>
+    <p id="para">This is a paragraph which can be hidden or shown.</p>
+    <button onclick="togglePara()">Hide / Show</button>
+</div>
+
+<!-- Q4 Dynamic CSS on Text -->
+<div class="section">
+    <h3>Q4. Dynamic CSS on Text</h3>
+
+    <label>Font Size:</label>
+    <input type="range" min="12" max="50" value="20" oninput="changeFontSize(this.value)">
+    <br><br>
+
+    <label>Text Color:</label>
+    <input type="color" onchange="changeTextColor(this.value)">
+    <br><br>
+
+    <label>Background Color:</label>
+    <input type="color" onchange="changeBgColor(this.value)">
+
+    <div id="textBox">
+        This is sample text for dynamic CSS using DOM
+    </div>
+</div>
+
+</div>
+
+<script>
+// Q1 Dark Theme
+function toggleTheme() {
+    if (document.body.style.backgroundColor === "black") {
+        document.body.style.backgroundColor = "white";
+        document.body.style.color = "black";
+    } else {
+        document.body.style.backgroundColor = "black";
+        document.body.style.color = "white";
+    }
+}
+
+// Q2 Div Creation
+function createDiv() {
+    let div = document.createElement("div");
+    div.style.width = "100px";
+    div.style.height = "100px";
+    div.style.backgroundColor = "steelblue";
+    div.style.marginTop = "10px";
+    document.getElementById("divContainer").appendChild(div);
+}
+
+// Q3 Hide Show Paragraph
+function togglePara() {
+    let p = document.getElementById("para");
+    p.style.display = p.style.display === "none" ? "block" : "none";
+}
+
+// Q4 Dynamic CSS Functions
+function changeFontSize(size) {
+    document.getElementById("textBox").style.fontSize = size + "px";
+}
+
+function changeTextColor(color) {
+    document.getElementById("textBox").style.color = color;
+}
+
+function changeBgColor(color) {
+    document.getElementById("textBox").style.backgroundColor = color;
+}
+</script>
+
+</body>
+</html>
